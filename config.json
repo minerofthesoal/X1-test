@@ -1,0 +1,47 @@
+{
+  "model_type": "x1",
+  "vocab_size": 32000,
+  "hidden_size": 640,
+  "intermediate_size": 1792,
+  "num_hidden_layers": 14,
+  "num_attention_heads": 10,
+  "num_key_value_heads": 10,
+  "head_dim": 64,
+  "max_position_embeddings": 2048,
+  "rope_theta": 10000.0,
+  "rope_scaling": null,
+  "rms_norm_eps": 1e-5,
+  "initializer_range": 0.02,
+  "use_cache": true,
+  "tie_word_embeddings": true,
+  "hidden_act": "silu",
+  "attention_dropout": 0.0,
+  "mlp_dropout": 0.0,
+  "embed_dropout": 0.0,
+  "architectures": ["X1ForCausalLM"],
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "pad_token_id": 0,
+  "unk_token_id": 3,
+
+  "_comment_params": "~91.6M parameters: embed(20.5M) + 14x layers(5.08M each) + final_norm",
+  "_param_breakdown": {
+    "token_embedding": "32000 * 640 = 20,480,000",
+    "per_layer": {
+      "q_proj": "640 * 640 = 409,600",
+      "k_proj": "640 * 640 = 409,600",
+      "v_proj": "640 * 640 = 409,600",
+      "o_proj": "640 * 640 = 409,600",
+      "gate_proj": "640 * 1792 = 1,146,880",
+      "up_proj": "640 * 1792 = 1,146,880",
+      "down_proj": "1792 * 640 = 1,146,880",
+      "input_layernorm": "640",
+      "post_attention_layernorm": "640",
+      "total": "5,080,320"
+    },
+    "14_layers_total": "71,124,480",
+    "final_norm": "640",
+    "lm_head": "tied with token_embedding",
+    "grand_total": "91,605,120"
+  }
+}
